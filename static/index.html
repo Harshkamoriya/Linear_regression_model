@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>startup profit predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input, button {
+            margin: 5px 0;
+            padding: 8px;
+            width: 250px;
+        }
+        button {
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to my world</h1>
+
+    <input id="rnd" type="number" placeholder="R&D Spend" />
+<input id="admin" type="number" placeholder="Administration Spend" />
+<input id="marketing" type="number" placeholder="Marketing Spend" />
+
+            <select name="" id="state">
+                <option value="california">california</option>
+                <option value="florida">Florida</option>
+                <option value="New York">New York</option>
+            </select>
+
+            <br>
+
+            <button onclick="predict()">Predict profit</button>
+
+            <div id="result"></div>
+
+            <script>
+
+                async function predict(){
+                    const data = {
+                        "R&D spend":Number(document.getElementById("rnd").value),
+                        "Administration":Number(document.getElementById("admin").value),
+                        "Marketing Spend":Number(document.getElementById("marketing").value),
+                        "State":document.getElementById("state").value
+                    }
+
+                    const response = await fetch("/api/predict",{
+                        method:"POST",
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify(data)   
+                    })
+                    const result = await response.json();
+                    console.log(result , "result")
+if (result.predicted_profit !== undefined) {
+    document.getElementById("result").innerText =
+        "Predicted Profit: " +  Number(result.predicted_profit).toFixed(2);
+} else {
+    document.getElementById("result").innerText =
+        "Error: Unexpected response from server";
+}                    
+                }
+            </script>
+
+    
+</body>
+</html>
